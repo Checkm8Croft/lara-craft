@@ -10,5 +10,13 @@
   "item.lara-craft.uzi_ammo": "Uzi Ammo",
   "item.lara-craft.uzis": "Uzis",
   "item.lara-craft.flare": "Flare",
-  "item.lara-craft.lit_flare": "Lit Flare"
+  "item.lara-craft.lit_flare": "Lit Flare",
+  "block.lara-craft.trigger_block": "Trigger Marker",
+  "block.lara-craft.tr2_door": "TR2 Door",
+  "item.lara-craft.trigger_wand": "Trigger Wand",
+  "message.lara-craft.trigger_wand.no_permission": "You need permission level 2 to use the Trigger Wand",
+  "message.lara-craft.trigger_wand.selected": "Selected trigger at %s",
+  "message.lara-craft.trigger_wand.none_selected": "Select a trigger marker first",
+  "message.lara-craft.trigger_wand.linked": "Linked target at %s",
+  "message.lara-craft.trigger_wand.unlinked": "Unlinked target at %s"
 }

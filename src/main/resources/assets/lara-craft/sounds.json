@@ -1,9 +1,17 @@
 {
   "pistols": {
-    "sounds": [{ "name": "lara-craft:pistols" }]
+    "sounds": [
+      {
+        "name": "lara-craft:pistols"
+      }
+    ]
   },
   "magnums": {
-    "sounds": [{ "name": "lara-craft:magnums" }]
+    "sounds": [
+      {
+        "name": "lara-craft:magnums"
+      }
+    ]
   },
   "shotgun": {
     "sounds": [
@@ -30,6 +38,13 @@
     "sounds": [
       {
         "name": "lara-craft:flare_burn"
+      }
+    ]
+  },
+  "door2": {
+    "sounds": [
+      {
+        "name": "lara-craft:door2"
       }
     ]
   }

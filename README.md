@@ -29,6 +29,14 @@ This mod brings a small set of iconic survival and combat elements into Minecraf
 - Each weapon uses its own ammo type
 - Ammo is required to fire weapons (Magnums, Shotgun, Uzis)
 
+### 🪤 Trigger System (work in progress)
+- **Trigger Marker** block: invisible, non-solid marker placed in the cell a player walks into (the air cell above the floor tile).
+- Types: `trigger` (enter), `pad` (enter while on the ground), `anti` (fires the inverse action), `heavy` (reserved for pushable blocks).
+- Options: action (`activate` / `deactivate` / `toggle`), one-shot, timer (auto-revert), function and sound to run on fire.
+- The marker also emits a redstone signal while a player stands in it, so vanilla doors and redstone work out of the box.
+- Configured with the **Trigger Wand** (use on a marker to select it, use on another block to link/unlink it as a target) and `/laracraft trigger ...` (needs permission level 2).
+- **TR2 Door** block: a 2x2 sliding door with the TR2 "Door Venice" panel and its original opening sound, driven as a trigger target. One item places the whole door across your walking direction, extending to your right. When triggered, the whole door swings open 90 degrees like in TR2 (animated, in sync with the sound), hinged at the end toward your right and swinging away from you, so the 2x2 area on that side must stay free. Link only one of its four blocks to a trigger. Targets can be anywhere in the same dimension, as long as their chunk is loaded when the trigger fires.
+
 ---
 
 ## 🎮 Goal
@@ -61,4 +69,7 @@ Use `/give` to obtain items:
 /give @p lara-craft:flare
 /give @p lara-craft:small_medikit
 /give @p lara-craft:large_medikit
+/give @p lara-craft:trigger_block
+/give @p lara-craft:trigger_wand
+/give @p lara-craft:tr2_door
 ```

@@ -1,6 +1,8 @@
 package net.checkm8ra1n.block
 
 import net.checkm8ra1n.LaraCraft
+import net.checkm8ra1n.trigger.TriggerBlock
+import net.minecraft.block.AbstractBlock
 import net.minecraft.block.Block
 import net.minecraft.item.BlockItem
 import net.minecraft.item.Item
@@ -12,6 +14,29 @@ import net.minecraft.registry.Registry
  * when this object is initialized from [LaraCraft.onInitialize].
  */
 object ModBlocks {
+
+	/** Invisible marker that turns the cell it occupies into a trigger. Unbreakable outside creative. */
+	val TRIGGER_BLOCK: TriggerBlock = registerWithItem(
+		"trigger_block",
+		TriggerBlock(
+			AbstractBlock.Settings.create()
+				.strength(-1.0f, 3600000.0f)
+				.noCollision()
+				.nonOpaque()
+				.dropsNothing()
+		)
+	)
+
+	/** TR2 sliding door (2x2 blocks) opened and closed by triggers. Has no loot table: it drops itself in onBreak. */
+	val TR2_DOOR: Tr2DoorBlock = registerWithItem(
+		"tr2_door",
+		Tr2DoorBlock(
+			AbstractBlock.Settings.create()
+				.strength(5.0f, 6.0f)
+				.nonOpaque()
+				.dropsNothing()
+		)
+	)
 
 	/** Registers a block without an item form. */
 	fun <T : Block> register(name: String, block: T): T =

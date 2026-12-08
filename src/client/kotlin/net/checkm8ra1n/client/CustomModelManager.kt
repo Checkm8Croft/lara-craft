@@ -13,9 +13,12 @@ object CustomModelManager {
     val FLARE_3D_ID: Identifier = Identifier.of("lara-craft", "item/flare_3d")
     val PISTOLS_3D_ID: Identifier = Identifier.of("lara-craft", "item/pistols_3d")
 
+    /** Whole 2x2 TR2 door panel, drawn by [Tr2DoorRenderer]. */
+    val TR2_DOOR_ID: Identifier = Identifier.of("lara-craft", "block/tr2_door_full")
+
     fun init() {
         ModelLoadingPlugin.register { pluginContext ->
-            pluginContext.addModels(FLARE_3D_ID, PISTOLS_3D_ID)
+            pluginContext.addModels(FLARE_3D_ID, PISTOLS_3D_ID, TR2_DOOR_ID)
         }
     }
 

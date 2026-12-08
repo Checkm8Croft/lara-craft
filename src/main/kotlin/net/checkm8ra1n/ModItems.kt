@@ -1,5 +1,6 @@
 package net.checkm8ra1n
 
+import net.checkm8ra1n.block.ModBlocks
 import net.checkm8ra1n.item.*
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup
 import net.minecraft.item.Item
@@ -99,6 +100,13 @@ object ModItems {
         LitFlareItem(Item.Settings().maxCount(1).maxDamage(LitFlareItem.MAX_BURN_TICKS))
     )
 
+    // 🪄 TRIGGER WAND (editor tool for the trigger system)
+    val TRIGGER_WAND = Registry.register(
+        Registries.ITEM,
+        Identifier.of("lara-craft", "trigger_wand"),
+        TriggerWandItem(Item.Settings().maxCount(1))
+    )
+
     // 🧭 CREATIVE INVENTORY TAB
     val LARA_CRAFT_GROUP_KEY: RegistryKey<ItemGroup> = RegistryKey.of(
         RegistryKeys.ITEM_GROUP,
@@ -123,6 +131,9 @@ object ModItems {
                 entries.add(UZI_AMMO)
                 entries.add(FLARE)
                 entries.add(LIT_FLARE)
+                entries.add(ModBlocks.TRIGGER_BLOCK)
+                entries.add(ModBlocks.TR2_DOOR)
+                entries.add(TRIGGER_WAND)
             }
             .build()
     )
