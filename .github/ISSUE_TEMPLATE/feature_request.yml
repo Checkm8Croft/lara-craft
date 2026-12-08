@@ -1,0 +1,72 @@
+name: Feature request
+description: Suggest a new feature, item, block or mechanic
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! Lara Craft is a lightweight tribute to classic Tomb Raider gameplay, so ideas that stay close to the original games are the easiest to evaluate.
+
+  - type: checkboxes
+    id: prechecks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this has not been requested yet
+          required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Item or weapon
+        - Block
+        - Gameplay mechanic
+        - Visuals or audio
+        - Tooling / developer experience
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem or motivation?
+      description: What are you trying to do that is not possible today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you would like it to work in Minecraft.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: Tomb Raider reference
+      description: Which game, level or mechanic is this based on? Links to videos or screenshots are welcome.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you thought about, and why you prefer the proposal above.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to work on this myself
+          required: false

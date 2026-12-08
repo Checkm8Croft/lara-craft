@@ -1,0 +1,103 @@
+name: Bug report
+description: Something in Lara Craft does not work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill in as much as you can.
+
+  - type: checkboxes
+    id: prechecks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this bug has not been reported yet
+          required: true
+        - label: I can reproduce it with only Lara Craft and its required dependencies installed
+          required: false
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Give yourself the item with /give @p lara-craft:...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did it happen?
+      options:
+        - Singleplayer
+        - Dedicated server (as a player)
+        - Dedicated server (server console / logs)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Lara Craft version
+      placeholder: "e.g. 1.0.0, or a commit hash if built from source"
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      placeholder: "1.21.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Fabric Loader, Fabric API and Fabric Language Kotlin versions
+      placeholder: |
+        Fabric Loader: 0.19.2
+        Fabric API: 0.116.11+1.21.1
+        Fabric Language Kotlin: 1.13.11+kotlin.2.3.21
+    validations:
+      required: true
+
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other installed mods
+      description: Especially mods that touch rendering, lighting, items or entities.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: Paste `latest.log` or the crash report (or attach the file). This is automatically formatted as code.
+      render: shell
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or video
+      description: Drag and drop images or videos here, if relevant.

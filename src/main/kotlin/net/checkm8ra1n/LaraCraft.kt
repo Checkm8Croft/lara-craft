@@ -1,16 +1,28 @@
 package net.checkm8ra1n
 
+import net.checkm8ra1n.block.ModBlockEntities
+import net.checkm8ra1n.block.ModBlocks
+import net.checkm8ra1n.component.ModComponents
 import net.fabricmc.api.ModInitializer
+import net.minecraft.util.Identifier
 import org.slf4j.LoggerFactory
 
 object LaraCraft : ModInitializer {
-    private val logger = LoggerFactory.getLogger("lara-craft")
+	const val MOD_ID = "lara-craft"
+
+	private val logger = LoggerFactory.getLogger(MOD_ID)
+
+	/** Builds an [Identifier] in the mod namespace. */
+	fun id(path: String): Identifier = Identifier.of(MOD_ID, path)
 
 	override fun onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-		logger.info("Hello Fabric world!")
+		logger.info("Initializing Lara Craft")
+
+		// Registration order matters: components and blocks must exist
+		// before the items and block entities that reference them.
+		ModComponents.init()
+		ModBlocks.init()
+		ModBlockEntities.init()
 		ModItems
 	}
 }
