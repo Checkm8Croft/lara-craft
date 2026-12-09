@@ -3,6 +3,7 @@ package net.checkm8ra1n
 import net.checkm8ra1n.block.ModBlockEntities
 import net.checkm8ra1n.block.ModBlocks
 import net.checkm8ra1n.component.ModComponents
+import net.checkm8ra1n.lock.LockCommand
 import net.checkm8ra1n.sound.ModSounds
 import net.checkm8ra1n.trigger.TriggerCommand
 import net.fabricmc.api.ModInitializer
@@ -29,5 +30,6 @@ object LaraCraft : ModInitializer {
 		ModItems
 
 		TriggerCommand.register()
+		LockCommand.register()
 	}
 }

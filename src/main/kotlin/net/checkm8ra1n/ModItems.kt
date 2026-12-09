@@ -1,6 +1,7 @@
 package net.checkm8ra1n
 
 import net.checkm8ra1n.block.ModBlocks
+import net.checkm8ra1n.component.ModComponents
 import net.checkm8ra1n.item.*
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup
 import net.minecraft.item.Item
@@ -107,6 +108,13 @@ object ModItems {
         TriggerWandItem(Item.Settings().maxCount(1))
     )
 
+    // 🔑 KEY (drawn from an OBJ model; the lock it opens is in the lock_id component)
+    val KEY1 = Registry.register(
+        Registries.ITEM,
+        Identifier.of("lara-craft", "key1"),
+        KeyItem(Item.Settings().maxCount(1).component(ModComponents.LOCK_ID, ModComponents.DEFAULT_LOCK_ID))
+    )
+
     // 🧭 CREATIVE INVENTORY TAB
     val LARA_CRAFT_GROUP_KEY: RegistryKey<ItemGroup> = RegistryKey.of(
         RegistryKeys.ITEM_GROUP,
@@ -134,6 +142,8 @@ object ModItems {
                 entries.add(ModBlocks.TRIGGER_BLOCK)
                 entries.add(ModBlocks.TR2_DOOR)
                 entries.add(TRIGGER_WAND)
+                entries.add(KEY1)
+                entries.add(ModBlocks.KEYHOLE1)
             }
             .build()
     )

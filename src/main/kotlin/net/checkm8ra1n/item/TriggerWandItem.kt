@@ -1,7 +1,8 @@
 package net.checkm8ra1n.item
 
 import net.checkm8ra1n.component.ModComponents
-import net.checkm8ra1n.trigger.TriggerBlockEntity
+import net.checkm8ra1n.trigger.TargetHolder
+import net.checkm8ra1n.trigger.WandSelection
 import net.minecraft.block.BlockState
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.item.Item
@@ -14,10 +15,10 @@ import net.minecraft.world.World
 /**
  * Editor tool for the trigger system.
  *
- * - Use on a trigger marker: selects it.
- * - Use on any other block while a trigger is selected: links or unlinks it as a target.
+ * - Use on a trigger marker or a keyhole: selects it.
+ * - Use on any other block while one is selected: links or unlinks it as a target.
  *
- * Everything else (type, action, timer, ...) is configured with `/laracraft trigger`.
+ * Everything else is configured with `/laracraft trigger` and `/laracraft lock`.
  */
 class TriggerWandItem(settings: Settings) : Item(settings) {
 
@@ -34,27 +35,27 @@ class TriggerWandItem(settings: Settings) : Item(settings) {
 		val stack = context.stack
 		val clicked = context.blockPos
 
-		if (world.getBlockEntity(clicked) is TriggerBlockEntity) {
+		if (world.getBlockEntity(clicked) is TargetHolder) {
 			stack.set(ModComponents.TRIGGER_SELECTION, clicked)
 			message(player, "selected", clicked.toShortString())
 			return ActionResult.SUCCESS
 		}
 
 		val selection = stack.get(ModComponents.TRIGGER_SELECTION)
-		val trigger = selection?.let { world.getBlockEntity(it) as? TriggerBlockEntity }
-		if (trigger == null) {
+		val holder = selection?.let { world.getBlockEntity(it) as? TargetHolder }
+		if (holder == null) {
 			if (selection != null) stack.remove(ModComponents.TRIGGER_SELECTION)
 			message(player, "none_selected")
 			return ActionResult.SUCCESS
 		}
 
-		if (trigger.targets.remove(clicked)) {
+		if (holder.targets.remove(clicked)) {
 			message(player, "unlinked", clicked.toShortString())
 		} else {
-			trigger.targets.add(clicked)
+			holder.targets.add(clicked)
 			message(player, "linked", clicked.toShortString())
 		}
-		trigger.markDirty()
+		WandSelection.save(holder)
 		return ActionResult.SUCCESS
 	}
 

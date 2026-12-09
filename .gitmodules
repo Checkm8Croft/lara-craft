@@ -1,0 +1,3 @@
+[submodule "tools"]
+	path = tools
+	url = https://github.com/Checkm8Croft/Lara-Craft-Tools.git

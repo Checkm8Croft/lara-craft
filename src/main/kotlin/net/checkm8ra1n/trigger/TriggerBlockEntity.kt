@@ -28,7 +28,7 @@ import net.minecraft.world.World
  * stands in the cell (or while the [timerTicks] countdown is running).
  */
 class TriggerBlockEntity(pos: BlockPos, state: BlockState) :
-	BlockEntity(ModBlockEntities.TRIGGER_BLOCK, pos, state) {
+	BlockEntity(ModBlockEntities.TRIGGER_BLOCK, pos, state), TargetHolder {
 
 	companion object {
 		/** The occupancy check runs every this many ticks. */
@@ -50,7 +50,7 @@ class TriggerBlockEntity(pos: BlockPos, state: BlockState) :
 	/** Optional sound event id played when the trigger fires; blank for none. */
 	var soundId: String = ""
 
-	val targets: MutableList<BlockPos> = mutableListOf()
+	override val targets: MutableList<BlockPos> = mutableListOf()
 
 	private var occupied = false
 	private var fired = false

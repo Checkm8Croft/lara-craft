@@ -4,7 +4,6 @@ import com.mojang.brigadier.arguments.BoolArgumentType
 import com.mojang.brigadier.arguments.IntegerArgumentType
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
-import net.checkm8ra1n.component.ModComponents
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.minecraft.command.argument.IdentifierArgumentType
 import net.minecraft.entity.player.PlayerEntity
@@ -139,14 +138,8 @@ object TriggerCommand {
 		return 1
 	}
 
-	private fun findSelected(player: PlayerEntity): TriggerBlockEntity? {
-		for (stack in listOf(player.mainHandStack, player.offHandStack)) {
-			val pos = stack.get(ModComponents.TRIGGER_SELECTION) ?: continue
-			val trigger = player.world.getBlockEntity(pos) as? TriggerBlockEntity
-			if (trigger != null) return trigger
-		}
-		return null
-	}
+	private fun findSelected(player: PlayerEntity): TriggerBlockEntity? =
+		WandSelection.find(player) as? TriggerBlockEntity
 
 	private fun TriggerBlockEntity.describe(): Text = Text.literal(
 		"Trigger at ${pos.toShortString()}: type=${type.name.lowercase()}, action=${action.name.lowercase()}, " +

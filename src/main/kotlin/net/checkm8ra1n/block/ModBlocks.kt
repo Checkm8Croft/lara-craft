@@ -1,6 +1,7 @@
 package net.checkm8ra1n.block
 
 import net.checkm8ra1n.LaraCraft
+import net.checkm8ra1n.lock.KeyholeBlock
 import net.checkm8ra1n.trigger.TriggerBlock
 import net.minecraft.block.AbstractBlock
 import net.minecraft.block.Block
@@ -35,6 +36,17 @@ object ModBlocks {
 				.strength(5.0f, 6.0f)
 				.nonOpaque()
 				.dropsNothing()
+		)
+	)
+
+	/** Wall-mounted keyhole opened with a key; drawn from an OBJ model. */
+	val KEYHOLE1: KeyholeBlock = registerWithItem(
+		"keyhole1",
+		KeyholeBlock(
+			AbstractBlock.Settings.create()
+				.strength(2.0f, 6.0f)
+				.noCollision()
+				.nonOpaque()
 		)
 	)
 
