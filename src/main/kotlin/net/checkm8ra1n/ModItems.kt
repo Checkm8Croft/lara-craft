@@ -141,6 +141,7 @@ object ModItems {
                 entries.add(LIT_FLARE)
                 entries.add(ModBlocks.TRIGGER_BLOCK)
                 entries.add(ModBlocks.TR2_DOOR)
+                entries.add(ModBlocks.TR2_SWITCH)
                 entries.add(TRIGGER_WAND)
                 entries.add(KEY1)
                 entries.add(ModBlocks.KEYHOLE1)

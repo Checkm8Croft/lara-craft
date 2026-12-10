@@ -2,9 +2,11 @@ package net.checkm8ra1n.block
 
 import net.checkm8ra1n.LaraCraft
 import net.checkm8ra1n.lock.KeyholeBlock
+import net.checkm8ra1n.switches.Tr2SwitchBlock
 import net.checkm8ra1n.trigger.TriggerBlock
 import net.minecraft.block.AbstractBlock
 import net.minecraft.block.Block
+import net.minecraft.block.piston.PistonBehavior
 import net.minecraft.item.BlockItem
 import net.minecraft.item.Item
 import net.minecraft.registry.Registries
@@ -47,6 +49,17 @@ object ModBlocks {
 				.strength(2.0f, 6.0f)
 				.noCollision()
 				.nonOpaque()
+		)
+	)
+
+	/** TR2 wall switch: a button that stays on until used again, and fires its linked targets. */
+	val TR2_SWITCH: Tr2SwitchBlock = registerWithItem(
+		"tr2_switch",
+		Tr2SwitchBlock(
+			AbstractBlock.Settings.create()
+				.noCollision()
+				.strength(0.5f)
+				.pistonBehavior(PistonBehavior.DESTROY)
 		)
 	)
 

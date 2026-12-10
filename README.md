@@ -37,6 +37,11 @@ This mod brings a small set of iconic survival and combat elements into Minecraf
 - Configured with the **Trigger Wand** (use on a marker to select it, use on another block to link/unlink it as a target) and `/laracraft trigger ...` (needs permission level 2).
 - **TR2 Door** block: a 2x2 sliding door with the TR2 "Door Venice" panel and its original opening sound, driven as a trigger target. One item places the whole door across your walking direction, extending to your right. When triggered, the whole door swings open 90 degrees like in TR2 (animated, in sync with the sound), hinged at the end toward your right and swinging away from you, so the 2x2 area on that side must stay free. Link only one of its four blocks to a trigger. Targets can be anywhere in the same dimension, as long as their chunk is loaded when the trigger fires.
 
+### 🔘 TR2 Switch (work in progress)
+- A wall button that works like a lever: using it turns it on, and it stays on until it is used again. Placement, shape and redstone are those of the vanilla stone button (which is also its temporary model).
+- Link targets with the Trigger Wand (select the switch, then use the wand on a target). Turning it on fires ACTIVATE, turning it off fires DEACTIVATE.
+- It is also a trigger target: a trigger or another switch can turn it on or off (this does not fire its own targets, to avoid loops).
+
 ### 🔑 Keys and Keyholes (work in progress)
 - **Key 1** item and **Keyhole 1** block, both drawn from the original OBJ models. A key only opens keyholes with the same *lock id*: give a key a lock id with `/give @p lara-craft:key1[lara-craft:lock_id="gold"]` (keys without one use `default`).
 - Place a keyhole by clicking the side of a wall; it faces away from it. Use a key on it to fire its linked targets (for example a TR2 Door). Link targets with the Trigger Wand (select the keyhole, then use the wand on the target).
@@ -44,7 +49,7 @@ This mod brings a small set of iconic survival and combat elements into Minecraf
 
 ### 📦 Using OBJ models
 JSON models cannot hold arbitrary meshes, so the mod can draw Wavefront OBJ files directly (the Tomb Editor export works as is).
-1. Run `python3 tools/import_obj.py path/to/Model.obj`: it copies the `.obj`, its `.mtl` and the texture into `assets/lara-craft/models/obj/`, with lowercase names.
+1. Run `python3 tools/import_obj.py path/to/Model.obj` (`tools` is a git submodule, get it with `git submodule update --init`): it copies the `.obj`, its `.mtl` and the texture into `assets/lara-craft/models/obj/`, with lowercase names.
 2. Every `.obj` in that folder is loaded on resource reload (`F3+T` in game) and is available by file name through `ObjModelManager.get("model")`.
 3. Items use a JSON model with the parent `builtin/entity` and an `ObjItemRenderer`; blocks use a block entity renderer. See `KeyholeRenderer` for an example.
 

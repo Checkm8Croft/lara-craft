@@ -26,8 +26,9 @@ Requirements:
 You do not need to install Gradle, use the wrapper (`gradlew.bat` on Windows):
 
 ```bash
-git clone https://github.com/Checkm8Croft/lara-craft.git
+git clone --recurse-submodules https://github.com/Checkm8Croft/lara-craft.git
 cd lara-craft
+# if you cloned without --recurse-submodules: git submodule update --init
 ./gradlew runClient    # launch a development client
 ./gradlew runServer    # launch a development dedicated server
 ./gradlew build        # compile and package into build/libs/
@@ -40,6 +41,7 @@ cd lara-craft
 | `src/main/kotlin` | Common code (runs on client and server): items, blocks, block entities, game logic |
 | `src/client/kotlin` | Client-only code: rendering, model loading, client mixins |
 | `src/main/resources` | `fabric.mod.json`, mixin configs, `assets/lara-craft/` (models, textures, sounds, lang) |
+| `tools` | Git submodule ([Lara Craft Tools](https://github.com/Checkm8Croft/Lara-Craft-Tools)): scripts such as the OBJ importer |
 
 The mod id is `lara-craft`. The project uses **Yarn** mappings: use Yarn names,
 not Mojang names, in code and in mixins.

@@ -2,6 +2,7 @@ package net.checkm8ra1n.block
 
 import net.checkm8ra1n.LaraCraft
 import net.checkm8ra1n.lock.KeyholeBlockEntity
+import net.checkm8ra1n.switches.Tr2SwitchBlockEntity
 import net.checkm8ra1n.trigger.TriggerBlockEntity
 import net.minecraft.block.entity.BlockEntity
 import net.minecraft.block.entity.BlockEntityType
@@ -22,6 +23,11 @@ object ModBlockEntities {
 	val KEYHOLE: BlockEntityType<KeyholeBlockEntity> = register(
 		"keyhole",
 		BlockEntityType.Builder.create(::KeyholeBlockEntity, ModBlocks.KEYHOLE1).build()
+	)
+
+	val TR2_SWITCH: BlockEntityType<Tr2SwitchBlockEntity> = register(
+		"tr2_switch",
+		BlockEntityType.Builder.create(::Tr2SwitchBlockEntity, ModBlocks.TR2_SWITCH).build()
 	)
 
 	/** Render-only block entity of the TR2 door origin block. */

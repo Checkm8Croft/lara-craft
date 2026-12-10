@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec
 import net.checkm8ra1n.block.ModBlockEntities
 import net.checkm8ra1n.component.ModComponents
 import net.checkm8ra1n.item.KeyItem
+import net.checkm8ra1n.item.TriggerWandItem
 import net.checkm8ra1n.trigger.TriggerAction
 import net.checkm8ra1n.trigger.TriggerManager
 import net.minecraft.block.Block
@@ -102,6 +103,8 @@ class KeyholeBlock(settings: Settings) : BlockWithEntity(settings) {
 		hand: Hand,
 		hit: BlockHitResult
 	): ItemActionResult {
+		// The Trigger Wand must reach its own use handler (selecting the keyhole), so onUse is skipped for it.
+		if (stack.item is TriggerWandItem) return ItemActionResult.SKIP_DEFAULT_BLOCK_INTERACTION
 		if (stack.item !is KeyItem) return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
 		if (world.isClient) return ItemActionResult.SUCCESS
 

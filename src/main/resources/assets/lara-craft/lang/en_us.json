@@ -13,6 +13,7 @@
   "item.lara-craft.lit_flare": "Lit Flare",
   "block.lara-craft.trigger_block": "Trigger Marker",
   "block.lara-craft.tr2_door": "TR2 Door",
+  "block.lara-craft.tr2_switch": "TR2 Switch",
   "block.lara-craft.keyhole1": "Keyhole 1",
   "item.lara-craft.key1": "Key 1",
   "item.lara-craft.key.lock": "Lock: %s",
