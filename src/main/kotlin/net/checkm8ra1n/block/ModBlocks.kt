@@ -2,6 +2,7 @@ package net.checkm8ra1n.block
 
 import net.checkm8ra1n.LaraCraft
 import net.checkm8ra1n.lock.KeyholeBlock
+import net.checkm8ra1n.pickup.PickupBlock
 import net.checkm8ra1n.switches.Tr2SwitchBlock
 import net.checkm8ra1n.trigger.TriggerBlock
 import net.minecraft.block.AbstractBlock
@@ -60,6 +61,18 @@ object ModBlocks {
 				.noCollision()
 				.strength(0.5f)
 				.pistonBehavior(PistonBehavior.DESTROY)
+		)
+	)
+
+	/** Invisible marker holding an item that floats in its cell until a player collects it. */
+	val PICKUP: PickupBlock = registerWithItem(
+		"pickup",
+		PickupBlock(
+			AbstractBlock.Settings.create()
+				.strength(-1.0f, 3600000.0f)
+				.noCollision()
+				.nonOpaque()
+				.dropsNothing()
 		)
 	)
 

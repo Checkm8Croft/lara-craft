@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "lara-craft:block/pickup_particle"
+    }
+  }
+}

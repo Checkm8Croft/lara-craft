@@ -24,6 +24,7 @@ object LaraCraftClient : ClientModInitializer {
 		// OBJ models: every .obj in assets/lara-craft/models/obj is loaded on resource reload.
 		ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(ObjModelManager)
 		BlockEntityRendererFactories.register(ModBlockEntities.KEYHOLE) { KeyholeRenderer(it) }
+		BlockEntityRendererFactories.register(ModBlockEntities.PICKUP) { PickupRenderer(it) }
 		BuiltinItemRendererRegistry.INSTANCE.register(ModItems.KEY1, ObjItemRenderer("key1", 4.0f))
 		BuiltinItemRendererRegistry.INSTANCE.register(ModBlocks.KEYHOLE1.asItem(), ObjItemRenderer(KeyholeRenderer.MODEL_NAME, 3.0f))
 

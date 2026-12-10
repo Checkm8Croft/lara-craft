@@ -42,6 +42,12 @@ This mod brings a small set of iconic survival and combat elements into Minecraf
 - Link targets with the Trigger Wand (select the switch, then use the wand on a target). Turning it on fires ACTIVATE, turning it off fires DEACTIVATE.
 - It is also a trigger target: a trigger or another switch can turn it on or off (this does not fire its own targets, to avoid loops).
 
+### 💎 Pickups (work in progress)
+- **Pickup Marker** block: an invisible marker that shows an item floating and spinning in its cell. Survival/adventure players collect it by walking into it, anyone by using it; collecting it gives the item and fires the linked targets (ACTIVATE).
+- Setup: in creative, use the item you want to give (a key with its lock id, medikits, ...) on the marker and it is put inside, count included. Use another item to replace it (this also puts a collected pickup back); with an empty hand it shows what it holds.
+- Optional: to fire something when it is collected, select the marker with the Trigger Wand and then use the wand on a target (a door, ...).
+- It works with any item, including the ones drawn from OBJ models.
+
 ### 🔑 Keys and Keyholes (work in progress)
 - **Key 1** item and **Keyhole 1** block, both drawn from the original OBJ models. A key only opens keyholes with the same *lock id*: give a key a lock id with `/give @p lara-craft:key1[lara-craft:lock_id="gold"]` (keys without one use `default`).
 - Place a keyhole by clicking the side of a wall; it faces away from it. Use a key on it to fire its linked targets (for example a TR2 Door). Link targets with the Trigger Wand (select the keyhole, then use the wand on the target).
